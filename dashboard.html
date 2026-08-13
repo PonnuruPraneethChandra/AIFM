@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your check-ins — First Signal</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/vendor/chart.umd.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/dashboard.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M2 12h4l2-7 3 14 3-10 2 3h6" stroke="#e8ded0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    First Signal
+  </a>
+  <nav>
+    <span id="greeting"></span>
+    <a href="#" onclick="logout(); return false;">Log out</a>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="container">
+    <span class="eyebrow">Daily check-in</span>
+    <h1 style="font-size:1.7rem;">How are you doing today?</h1>
+    <p>This takes under a minute. Your answers are private — only high-risk responses are shared with a care coordinator.</p>
+
+    <div class="grid-2">
+      <!-- CHECK-IN FORM -->
+      <div class="card">
+        <div id="error" class="error-banner"></div>
+
+        <form id="checkin-form">
+          <label>Overall mood right now</label>
+          <div class="mood-row" id="mood-row">
+            <div class="mood-opt" data-value="1">😞<small>Very low</small></div>
+            <div class="mood-opt" data-value="2">🙁<small>Low</small></div>
+            <div class="mood-opt" data-value="3">😐<small>Okay</small></div>
+            <div class="mood-opt" data-value="4">🙂<small>Good</small></div>
+            <div class="mood-opt" data-value="5">😄<small>Great</small></div>
+          </div>
+
+          <label for="phq-interest">Over the last few days: little interest or pleasure in doing things?</label>
+          <select id="phq-interest">
+            <option value="0">Not at all</option>
+            <option value="1">Several days</option>
+            <option value="2">More than half the days</option>
+            <option value="3">Nearly every day</option>
+          </select>
+
+          <label for="phq-mood">Over the last few days: feeling down, depressed, or hopeless?</label>
+          <select id="phq-mood">
+            <option value="0">Not at all</option>
+            <option value="1">Several days</option>
+            <option value="2">More than half the days</option>
+            <option value="3">Nearly every day</option>
+          </select>
+
+          <label for="free-text">Anything you'd like to add? (optional)</label>
+          <textarea id="free-text" placeholder="A few words about how work/life has felt lately..."></textarea>
+
+          <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Submit check-in</button>
+        </form>
+
+        <div id="result"></div>
+
+        <p class="disclaimer">
+          Skeleton demo — risk scoring here is a transparent rule-based stand-in for the AI model described
+          in the project deck, not a clinical diagnostic tool. In immediate danger? Contact local emergency
+          services or a crisis line right away.
+        </p>
+      </div>
+
+      <!-- TREND -->
+      <div>
+        <div class="card-flat" style="margin-bottom:18px;">
+          <span class="eyebrow">Your trend</span>
+          <h2 style="font-size:1.05rem; margin-bottom:14px;">Risk score over time</h2>
+          <canvas id="trend-chart" height="180"></canvas>
+          <p id="trend-empty" class="empty-state" style="display:none;">No check-ins yet — submit your first one to start your trend line.</p>
+        </div>
+
+        <div class="card-flat">
+          <span class="eyebrow">Recent check-ins</span>
+          <div id="history-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">First Signal — your check-ins are private and reviewed by a human before any action is taken.</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+/* ==========================================================================
+   First Signal — design tokens
+   Palette: deep tidal teal (#123B3E) as anchor, warm parchment (#F6F3EC) as
+   ground, sage (#5E8C77) for calm/low-risk, amber (#D98E2C) for moderate,
+   clay-red (#C1503C) for high-risk/crisis. The signature motif is a rising
+   "signal line" — a single wavering-then-settling stroke, echoing the
+   deck's "first signal, not last resort" idea.
+   Type: "Fraunces" (display serif, characterful) + "Inter" (body/UI).
+   ========================================================================== */
+
+/* No external font/CDN imports — everything here is self-hosted or a
+   system font stack, so the app renders identically with no network
+   access at all (important for a reliable offline demo/viva). */
+
+:root {
+  --teal-900: #0f2f31;
+  --teal-800: #123b3e;
+  --teal-700: #1c4d51;
+  --teal-600: #2a6267;
+  --sage: #5e8c77;
+  --sage-light: #e4efe8;
+  --amber: #d98e2c;
+  --amber-light: #faf0dd;
+  --clay: #c1503c;
+  --clay-light: #fbe7e2;
+  --parchment: #f6f3ec;
+  --parchment-dim: #ece7db;
+  --ink: #1c211f;
+  --ink-soft: #55605a;
+  --line: #dcd5c4;
+  --white: #fffdf9;
+
+  --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, Helvetica, Arial, sans-serif;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 10px 30px -12px rgba(15, 47, 49, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--teal-900);
+  letter-spacing: -0.01em;
+  margin: 0 0 0.4em;
+}
+
+p { line-height: 1.55; color: var(--ink-soft); margin: 0 0 1em; }
+
+a { color: var(--teal-700); }
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Top nav ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  background: var(--teal-900);
+  color: var(--white);
+}
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--white);
+  text-decoration: none;
+}
+.topbar .brand svg { display: block; }
+.topbar nav { display: flex; align-items: center; gap: 18px; font-size: 0.92rem; }
+.topbar nav a { color: #d8e6e2; text-decoration: none; }
+.topbar nav a:hover { color: var(--white); }
+.topbar .pill {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  color: #cfe3dd;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 11px 20px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--teal-800); color: var(--white); }
+.btn-primary:hover { background: var(--teal-700); }
+.btn-secondary { background: transparent; color: var(--teal-800); border: 1.5px solid var(--teal-800); }
+.btn-secondary:hover { background: var(--sage-light); }
+.btn-danger { background: var(--clay); color: var(--white); }
+.btn-ghost { background: transparent; color: var(--ink-soft); }
+.btn-ghost:hover { color: var(--ink); }
+.btn-block { width: 100%; }
+.btn-sm { padding: 7px 14px; font-size: 0.82rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+.card-flat {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+/* ---------- Forms ---------- */
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--teal-900);
+  margin-bottom: 6px;
+}
+input[type=text], input[type=email], input[type=password], textarea, select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 16px;
+  transition: border-color 0.12s ease;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--teal-600);
+  box-shadow: 0 0 0 3px rgba(42, 98, 103, 0.15);
+}
+textarea { resize: vertical; min-height: 90px; }
+.field-hint { font-size: 0.78rem; color: var(--ink-soft); margin-top: -12px; margin-bottom: 16px; }
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+.checkbox-row input { width: auto; margin: 3px 0 0; }
+
+/* ---------- Auth screens ---------- */
+.auth-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.auth-card { width: 100%; max-width: 420px; z-index: 1; }
+.auth-tabs { display: flex; gap: 6px; margin-bottom: 22px; background: var(--parchment-dim); padding: 4px; border-radius: 999px; }
+.auth-tab {
+  flex: 1;
+  text-align: center;
+  padding: 9px 0;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  user-select: none;
+}
+.auth-tab.active { background: var(--teal-800); color: var(--white); }
+.error-banner {
+  background: var(--clay-light);
+  color: var(--clay);
+  border: 1px solid #eec7bd;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  display: none;
+}
+.error-banner.show { display: block; }
+.success-banner {
+  background: var(--sage-light);
+  color: var(--sage);
+  border: 1px solid #cfe3d6;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  display: none;
+}
+.success-banner.show { display: block; }
+
+/* ---------- Signal-line motif (signature element) ---------- */
+.signal-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ---------- Dashboard layout ---------- */
+.page {
+  flex: 1;
+  padding: 36px 0 60px;
+}
+.grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 860px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+}
+
+.stat {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.stat .num { font-family: var(--font-display); font-size: 2rem; color: var(--teal-900); }
+.stat .label { font-size: 0.8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 30px 0 14px;
+}
+.section-title h2 { margin: 0; font-size: 1.25rem; }
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* ---------- Risk badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.badge-low { background: var(--sage-light); color: var(--sage); }
+.badge-moderate { background: var(--amber-light); color: var(--amber); }
+.badge-high { background: var(--clay-light); color: var(--clay); }
+.badge-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+/* ---------- Mood slider ---------- */
+.mood-row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 18px; }
+.mood-opt {
+  flex: 1;
+  text-align: center;
+  padding: 12px 4px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 1.3rem;
+  transition: all 0.12s ease;
+}
+.mood-opt small { display: block; font-size: 0.65rem; color: var(--ink-soft); margin-top: 4px; font-weight: 600; }
+.mood-opt.selected { border-color: var(--teal-700); background: var(--sage-light); }
+
+/* ---------- Alert / checkin list ---------- */
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.list-item:last-child { border-bottom: none; }
+.list-item .meta { font-size: 0.78rem; color: var(--ink-soft); margin-top: 4px; }
+.list-item .note {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--ink);
+  background: var(--parchment);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Micro-intervention / escalation callouts ---------- */
+.callout {
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-top: 18px;
+}
+.callout-sage { background: var(--sage-light); border: 1px solid #cfe3d6; }
+.callout-clay { background: var(--clay-light); border: 1px solid #eec7bd; }
+.callout h3 { font-size: 1rem; margin-bottom: 6px; }
+.callout p { color: var(--ink); margin-bottom: 4px; font-size: 0.9rem; }
+
+footer.site-footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+}
+
+.disclaimer {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  background: var(--parchment-dim);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-top: 22px;
+}
+
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Signal — Proactive Mental-Health Check-ins</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/index.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M2 12h4l2-7 3 14 3-10 2 3h6" stroke="#e8ded0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    First Signal
+  </a>
+  <nav>
+    <span class="pill">Skeleton demo — not a medical device</span>
+  </nav>
+</header>
+
+<main class="auth-wrap">
+  <svg class="signal-bg" viewBox="0 0 1080 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,220 C40,205 60,240 90,215 C120,190 140,250 170,210 C200,170 220,260 250,205
+             C280,150 300,270 330,200 C360,130 380,280 410,195
+             C440,120 455,180 480,175 C520,168 560,172 620,170
+             C700,168 800,168 1080,168"
+          fill="none" stroke="#5e8c77" stroke-width="2" opacity="0.35"/>
+  </svg>
+
+  <div class="auth-card">
+    <div class="card">
+      <span class="eyebrow">Employee &amp; care-coordinator access</span>
+      <h1 style="font-size:1.6rem;">Welcome to First Signal</h1>
+      <p>A private, opt-in check-in that catches distress weeks before it becomes a crisis — with a human always on the other end of a high-risk flag.</p>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-tab="login">Log in</div>
+        <div class="auth-tab" data-tab="signup">Create account</div>
+      </div>
+
+      <div id="error" class="error-banner"></div>
+      <div id="success" class="success-banner"></div>
+
+      <!-- LOGIN -->
+      <form id="login-form">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" required autocomplete="email">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" required autocomplete="current-password">
+        <button class="btn btn-primary btn-block" type="submit" id="login-btn">Log in</button>
+        <p class="field-hint" style="margin-top:12px;">Demo coordinator: coordinator@demo.com / ChangeMe123!</p>
+      </form>
+
+      <!-- SIGNUP -->
+      <form id="signup-form" style="display:none;">
+        <label for="signup-name">Full name</label>
+        <input type="text" id="signup-name" required>
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" required autocomplete="email">
+        <label for="signup-password">Password</label>
+        <input type="password" id="signup-password" required minlength="8" autocomplete="new-password">
+        <div class="field-hint">At least 8 characters.</div>
+
+        <label for="signup-role">I am signing up as</label>
+        <select id="signup-role">
+          <option value="employee">Employee (daily check-ins)</option>
+          <option value="coordinator">Care coordinator (review dashboard)</option>
+        </select>
+
+        <div class="checkbox-row" id="consent-row">
+          <input type="checkbox" id="signup-consent">
+          <label for="signup-consent" style="font-weight:400; margin:0;">
+            I opt in to submitting voluntary mental-health check-ins. I understand check-ins are private,
+            that high-risk responses are shared with a human care coordinator for support, and that I can
+            stop at any time.
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" id="signup-btn">Create account</button>
+      </form>
+
+      <p class="disclaimer">
+        This is a portfolio/skeleton implementation, not a clinical or diagnostic system. If you or someone
+        you know is in immediate danger, contact local emergency services or a crisis line right away.
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">First Signal — proactive AI-assisted mental-health check-ins, skeleton build.</footer>
+
+<script src="/js/api.js"></script>
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.auth-tab');
+  const loginForm = document.getElementById('login-form');
+  const signupForm = document.getElementById('signup-form');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      const isLogin = tab.dataset.tab === 'login';
+      loginForm.style.display = isLogin ? 'block' : 'none';
+      signupForm.style.display = isLogin ? 'none' : 'block';
+      hideMessages();
+    });
+  });
+
+  const errorBox = document.getElementById('error');
+  const successBox = document.getElementById('success');
+  function showError(msg) { errorBox.textContent = msg; errorBox.classList.add('show'); successBox.classList.remove('show'); }
+  function hideMessages() { errorBox.classList.remove('show'); successBox.classList.remove('show'); }
+
+  // Show/require consent row only for employees.
+  const roleSelect = document.getElementById('signup-role');
+  const consentRow = document.getElementById('consent-row');
+  roleSelect.addEventListener('change', () => {
+    consentRow.style.display = roleSelect.value === 'employee' ? 'flex' : 'none';
+  });
+
+  function goToDashboard(user) {
+    window.location.href = user.role === 'coordinator' ? '/coordinator.html' : '/dashboard.html';
+  }
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideMessages();
+    const btn = document.getElementById('login-btn');
+    btn.disabled = true;
+    try {
+      const { token, user } = await API.login({
+        email: document.getElementById('login-email').value.trim(),
+        password: document.getElementById('login-password').value,
+      });
+      API.setSession(token, user);
+      goToDashboard(user);
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  signupForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideMessages();
+    const role = roleSelect.value;
+    const consentGiven = document.getElementById('signup-consent').checked;
+    if (role === 'employee' && !consentGiven) {
+      showError('Please check the consent box to continue — check-ins are opt-in only.');
+      return;
+    }
+    const btn = document.getElementById('signup-btn');
+    btn.disabled = true;
+    try {
+      const { token, user } = await API.signup({
+        name: document.getElementById('signup-name').value.trim(),
+        email: document.getElementById('signup-email').value.trim(),
+        password: document.getElementById('signup-password').value,
+        role,
+        consentGiven,
+      });
+      API.setSession(token, user);
+      goToDashboard(user);
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Already logged in? Skip straight to dashboard.
+  (function () {
+    const user = API.user();
+    if (user && API.token()) goToDashboard(user);
+  })();
+</script>
+</body>
+</html>

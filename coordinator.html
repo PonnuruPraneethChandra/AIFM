@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Care coordinator dashboard — First Signal</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/coordinator.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M2 12h4l2-7 3 14 3-10 2 3h6" stroke="#e8ded0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    First Signal
+  </a>
+  <nav>
+    <span id="greeting"></span>
+    <a href="#" onclick="logout(); return false;">Log out</a>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="container">
+    <span class="eyebrow">Human escalation workflow</span>
+    <h1 style="font-size:1.7rem;">Care coordinator dashboard</h1>
+    <p>High-risk check-ins land here for human review. The system never resolves a case on its own — a coordinator always decides.</p>
+
+    <div class="grid-3" id="stats"></div>
+
+    <div class="section-title">
+      <h2>Alert queue</h2>
+      <div class="auth-tabs" style="margin:0; width:auto;">
+        <div class="auth-tab active" data-status="open">Open</div>
+        <div class="auth-tab" data-status="reviewed">Reviewed</div>
+        <div class="auth-tab" data-status="resolved">Resolved</div>
+      </div>
+    </div>
+
+    <div class="card-flat">
+      <div id="error" class="error-banner"></div>
+      <div id="alerts-list"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">First Signal — AI flags, humans decide.</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/coordinator.js"></script>
+</body>
+</html>
